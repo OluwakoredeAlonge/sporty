@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post a Code — NaijaCodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#E4002B', dark: '#B4001F', light: '#FF3355' },
+          ink: { 900: '#0A0B0F', 800: '#12131A', 700: '#1B1D27', 600: '#262835', 500: '#343748' },
+          gold: '#FFB800',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Manrope', 'Inter', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-ink-900 text-white min-h-screen">
+
+<header class="sticky top-0 z-50 bg-ink-900/90 backdrop-blur border-b border-white/5">
+  <div class="max-w-6xl mx-auto px-4 md:px-6">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="p-2 -ml-2 rounded-full hover:bg-white/5 transition-colors">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </a>
+        <span class="font-display font-bold text-lg flex items-center gap-2"><i data-lucide="plus-circle" class="w-5 h-5 text-brand"></i>Post a Code</span>
+      </div>
+      <a href="profile.html">
+        <img src="https://i.pravatar.cc/150?img=12" class="w-9 h-9 rounded-full ring-2 ring-white/10 object-cover" alt="profile">
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 md:px-6 py-6 pb-16">
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6">
+
+    <!-- ===== Form ===== -->
+    <form id="postForm" class="space-y-5" onsubmit="event.preventDefault(); handleSubmit();">
+
+      <div class="card-surface rounded-2xl p-5">
+        <h3 class="font-display font-bold mb-4 flex items-center gap-2"><i data-lucide="ticket" class="w-4 h-4 text-brand"></i>Code Info</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-white/40 mb-1.5">Booking Code</label>
+            <input id="fBookingCode" required placeholder="e.g. SB9X7K2M" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm font-display font-semibold tracking-wide uppercase placeholder:normal-case placeholder:font-normal placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Bookmaker</label>
+            <select id="fBookmaker" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+              <option>SportyBet</option>
+              <option>Bet9ja</option>
+              <option>1xBet</option>
+              <option>BetKing</option>
+              <option>NairaBet</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Total Odds</label>
+            <input id="fOdds" type="number" step="0.01" min="1" required placeholder="e.g. 24.50" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Stake (₦)</label>
+            <input id="fStake" type="number" min="0" placeholder="e.g. 1000" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Potential Win (₦)</label>
+            <input id="fWin" type="number" min="0" placeholder="e.g. 24500" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-white/40 mb-1.5">Tip / Description</label>
+            <textarea id="fTip" rows="3" placeholder="Give context on why you like this code..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50 resize-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-surface rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display font-bold flex items-center gap-2"><i data-lucide="list-checks" class="w-4 h-4 text-brand"></i>Games</h3>
+          <button type="button" onclick="addGameRow()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-light transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i>Add Game
+          </button>
+        </div>
+        <div id="gameRows" class="space-y-3"></div>
+      </div>
+
+      <div class="card-surface rounded-2xl p-4 flex items-start gap-3 text-sm text-white/50">
+        <i data-lucide="info" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+        <p>Only post codes you've genuinely placed. Fake or spam codes get your account suspended and reset your streak.</p>
+      </div>
+
+      <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-dark hover:brightness-110 transition-all text-white font-semibold py-3.5 rounded-xl glow-brand">
+        <i data-lucide="zap" class="w-5 h-5"></i>Post Code
+      </button>
+    </form>
+
+    <!-- ===== Live preview ===== -->
+    <aside class="hidden lg:block">
+      <div class="sticky top-24">
+        <p class="text-xs uppercase tracking-wider text-white/40 mb-3 flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i>Live Preview</p>
+        <div id="previewCard"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  let gameCount = 0;
+
+  function addGameRow(prefill) {
+    gameCount++;
+    const id = 'game' + gameCount;
+    const row = document.createElement('div');
+    row.id = id;
+    row.className = 'grid grid-cols-1 sm:grid-cols-[1fr_1fr_1fr_80px_36px] gap-2 items-center bg-white/[0.03] rounded-xl p-3 border border-white/5';
+    row.innerHTML = `
+      <input placeholder="Home team" class="game-home bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand/50" value="${prefill?.home || ''}">
+      <input placeholder="Away team" class="game-away bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand/50" value="${prefill?.away || ''}">
+      <input placeholder="Pick (e.g. Home to Win)" class="game-pick bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand/50" value="${prefill?.pick || ''}">
+      <input placeholder="Odds" type="number" step="0.01" class="game-odds bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand/50" value="${prefill?.odds || ''}">
+      <button type="button" onclick="document.getElementById('${id}').remove(); updatePreview();" class="p-2 rounded-lg bg-white/5 hover:bg-red-500/20 hover:text-red-400 transition-colors">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    `;
+    document.getElementById('gameRows').appendChild(row);
+    row.querySelectorAll('input').forEach(inp => inp.addEventListener('input', updatePreview));
+    initIcons();
+    updatePreview();
+  }
+
+  function collectGames() {
+    return [...document.querySelectorAll('#gameRows > div')].map(row => ({
+      home: row.querySelector('.game-home').value || 'Home Team',
+      away: row.querySelector('.game-away').value || 'Away Team',
+      market: 'Pick',
+      pick: row.querySelector('.game-pick').value || 'To Win',
+      odds: parseFloat(row.querySelector('.game-odds').value) || 1.0,
+    }));
+  }
+
+  function updatePreview() {
+    const games = collectGames();
+    const previewCode = {
+      id: 'preview',
+      user: CURRENT_USER,
+      bookingCode: document.getElementById('fBookingCode').value || 'XXXXXXXX',
+      bookmaker: document.getElementById('fBookmaker').value,
+      status: 'pending',
+      postedAt: 'just now',
+      totalOdds: parseFloat(document.getElementById('fOdds').value) || 0,
+      stake: parseFloat(document.getElementById('fStake').value) || 0,
+      potentialWin: parseFloat(document.getElementById('fWin').value) || 0,
+      tip: document.getElementById('fTip').value,
+      games: games.length ? games : [{ home: 'Home Team', away: 'Away Team', market: 'Pick', pick: 'To Win', odds: 1.5 }],
+      upvotes: 0,
+      downvotes: 0,
+      comments: [],
+    };
+    document.getElementById('previewCard').innerHTML = renderCodeCard(previewCode, { linkable: false });
+    initIcons();
+  }
+
+  ['fBookingCode','fBookmaker','fOdds','fStake','fWin','fTip'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updatePreview);
+  });
+
+  function handleSubmit() {
+    const code = document.getElementById('fBookingCode').value.trim();
+    if (!code) { showToast('Enter a booking code', 'alert-circle'); return; }
+    showToast('Code posted successfully!', 'check-circle-2');
+    setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+  }
+
+  addGameRow({ home: 'Man City', away: 'Young Boys', pick: 'Man City to Win', odds: 1.35 });
+  addGameRow({ home: 'Real Madrid', away: 'Braga', pick: 'Over 2.5 Goals', odds: 1.55 });
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — NaijaCodes Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#E4002B', dark: '#B4001F', light: '#FF3355' },
+          ink: { 900: '#0A0B0F', 800: '#12131A', 700: '#1B1D27', 600: '#262835', 500: '#343748' },
+          gold: '#FFB800',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Manrope', 'Inter', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-ink-900 text-white min-h-screen">
+
+<div class="flex min-h-screen">
+  <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black/50 z-30 md:hidden"></div>
+  <aside id="adminSidebar" class="fixed md:sticky top-0 h-screen w-64 bg-ink-800 border-r border-white/5 flex flex-col z-40 -translate-x-full md:translate-x-0 transition-transform">
+    <div class="h-16 flex items-center gap-2 px-5 border-b border-white/5 shrink-0">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center glow-brand">
+        <i data-lucide="shield" class="w-4 h-4 text-white"></i>
+      </div>
+      <span class="font-display font-bold">Admin Console</span>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="layout-dashboard" class="w-4.5 h-4.5"></i>Dashboard
+      </a>
+      <a href="users.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="users" class="w-4.5 h-4.5"></i>Users
+      </a>
+      <a href="reports.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <span class="flex items-center gap-3"><i data-lucide="flag" class="w-4.5 h-4.5"></i>Reports</span>
+        <span class="bg-brand text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+      </a>
+      <a href="codes.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="ticket" class="w-4.5 h-4.5"></i>All Codes
+      </a>
+      <a href="settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-brand/15 text-brand font-medium text-sm">
+        <i data-lucide="settings" class="w-4.5 h-4.5"></i>Settings
+      </a>
+    </nav>
+    <div class="p-3 border-t border-white/5 space-y-1 shrink-0">
+      <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/50 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="arrow-left-right" class="w-4.5 h-4.5"></i>Back to Site
+      </a>
+      <div class="flex items-center gap-3 px-3 py-2.5">
+        <img src="https://i.pravatar.cc/150?img=68" class="w-8 h-8 rounded-full object-cover ring-1 ring-white/10">
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-medium truncate">You (Owner)</p>
+          <p class="text-xs text-white/40 truncate">admin@naijacodes.ng</p>
+        </div>
+        <a href="login.html" title="Log out" class="text-white/40 hover:text-red-400 transition-colors"><i data-lucide="log-out" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0">
+    <header class="sticky top-0 z-20 bg-ink-900/90 backdrop-blur border-b border-white/5 h-16 flex items-center px-4 md:px-6 gap-4">
+      <button id="sidebarToggle" class="md:hidden p-2 -ml-2"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      <h1 class="font-display font-bold text-lg">Settings</h1>
+    </header>
+
+    <main class="p-4 md:p-6 space-y-5 max-w-3xl">
+
+      <!-- Auto-verification thresholds -->
+      <div class="card-surface rounded-2xl p-5">
+        <h3 class="font-display font-bold flex items-center gap-2 mb-1"><i data-lucide="badge-check" class="w-4 h-4 text-brand"></i>Auto-Verification Rules</h3>
+        <p class="text-xs text-white/40 mb-4">Posters earn the verified badge automatically once they cross these thresholds — no manual approval needed, so signing up and posting stays frictionless.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Minimum Codes Posted</label>
+            <input type="number" value="20" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Minimum Win Rate (%)</label>
+            <input type="number" value="55" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Minimum Upvote Ratio (%)</label>
+            <input type="number" value="70" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+        </div>
+      </div>
+
+      <!-- Moderation automation -->
+      <div class="card-surface rounded-2xl p-5">
+        <h3 class="font-display font-bold flex items-center gap-2 mb-1"><i data-lucide="flag" class="w-4 h-4 text-brand"></i>Community Moderation</h3>
+        <p class="text-xs text-white/40 mb-4">Controls how aggressively the platform reacts to community reports before you personally review them.</p>
+        <div class="space-y-4">
+          <label class="flex items-center justify-between cursor-pointer">
+            <div>
+              <p class="text-sm font-medium">Auto-hide codes after report threshold</p>
+              <p class="text-xs text-white/40">Temporarily hides a code from the feed pending your review</p>
+            </div>
+            <input type="checkbox" checked class="w-4 h-4 accent-brand shrink-0">
+          </label>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Reports needed to auto-hide a code</label>
+            <input type="number" value="5" class="w-full sm:w-40 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Default suspension length</label>
+            <select class="w-full sm:w-40 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand/50">
+              <option>3 days</option>
+              <option selected>7 days</option>
+              <option>14 days</option>
+              <option>30 days</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform info -->
+      <div class="card-surface rounded-2xl p-5">
+        <h3 class="font-display font-bold flex items-center gap-2 mb-4"><i data-lucide="globe" class="w-4 h-4 text-brand"></i>Platform Info</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Platform Name</label>
+            <input value="NaijaCodes" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Support Email</label>
+            <input value="support@naijacodes.ng" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-white/40 mb-1.5">Default Bookmaker</label>
+            <select class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand/50">
+              <option>SportyBet</option><option>Bet9ja</option><option>1xBet</option><option>BetKing</option><option>NairaBet</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin account -->
+      <div class="card-surface rounded-2xl p-5">
+        <h3 class="font-display font-bold flex items-center gap-2 mb-4"><i data-lucide="user-cog" class="w-4 h-4 text-brand"></i>Your Admin Account</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Name</label>
+            <input value="You (Owner)" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Email</label>
+            <input value="admin@naijacodes.ng" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">New Password</label>
+            <input type="password" placeholder="Leave blank to keep current" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+          </div>
+          <div>
+            <label class="block text-xs text-white/40 mb-1.5">Confirm New Password</label>
+            <input type="password" placeholder="Leave blank to keep current" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+          </div>
+        </div>
+      </div>
+
+      <button onclick="saveSettings()" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-dark hover:brightness-110 transition-all font-semibold py-3.5 rounded-xl glow-brand">
+        <i data-lucide="check" class="w-5 h-5"></i>Save Settings
+      </button>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="assets/js/admin-data.js"></script>
+<script src="assets/js/admin-app.js"></script>
+<script>
+  function saveSettings() {
+    showToast('Settings saved', 'check-circle-2');
+  }
+</script>
+</body>
+</html>

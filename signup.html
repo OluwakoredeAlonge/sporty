@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up — NaijaCodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#E4002B', dark: '#B4001F', light: '#FF3355' },
+          ink: { 900: '#0A0B0F', 800: '#12131A', 700: '#1B1D27', 600: '#262835', 500: '#343748' },
+          gold: '#FFB800',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Manrope', 'Inter', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-ink-900 text-white min-h-screen flex items-center justify-center px-4 py-10">
+
+<div class="w-full max-w-sm">
+  <div class="flex flex-col items-center mb-8">
+    <a href="index.html" class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center glow-brand mb-3">
+      <i data-lucide="flame" class="w-6 h-6 text-white"></i>
+    </a>
+    <h1 class="font-display font-extrabold text-xl">Join NaijaCodes</h1>
+    <p class="text-white/40 text-sm mt-1 text-center">Free to join — post your first code and start your streak today.</p>
+  </div>
+
+  <form class="card-surface rounded-2xl p-6 space-y-4" onsubmit="event.preventDefault(); handleSignup();">
+    <div>
+      <label class="block text-xs text-white/40 mb-1.5">Full Name</label>
+      <div class="relative">
+        <i data-lucide="user" class="w-4 h-4 text-white/30 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="suName" required placeholder="e.g. Tobi Adekunle" class="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+      </div>
+    </div>
+    <div>
+      <label class="block text-xs text-white/40 mb-1.5">Email or Phone Number</label>
+      <div class="relative">
+        <i data-lucide="mail" class="w-4 h-4 text-white/30 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="suContact" required placeholder="you@email.com" class="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+      </div>
+    </div>
+    <div>
+      <label class="block text-xs text-white/40 mb-1.5">City</label>
+      <div class="relative">
+        <i data-lucide="map-pin" class="w-4 h-4 text-white/30 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <select id="suCity" class="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+          <option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Kano</option><option>Enugu</option><option>Ibadan</option><option>Kaduna</option><option>Uyo</option><option>Benin City</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label class="block text-xs text-white/40 mb-1.5">Password</label>
+      <div class="relative">
+        <i data-lucide="lock" class="w-4 h-4 text-white/30 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="suPassword" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+      </div>
+    </div>
+
+    <label class="flex items-start gap-2.5 text-xs text-white/40 pt-1">
+      <input id="suTerms" type="checkbox" required class="w-4 h-4 mt-0.5 accent-brand shrink-0">
+      <span>I agree to only post codes I've genuinely placed. Fake or spam codes get my account suspended, and repeat offenses can lead to my access being revoked.</span>
+    </label>
+
+    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-dark hover:brightness-110 transition-all font-semibold py-3 rounded-xl glow-brand">
+      <i data-lucide="user-plus" class="w-4 h-4"></i>Create Account
+    </button>
+  </form>
+
+  <p class="text-center text-sm text-white/40 mt-6">
+    Already have an account? <a href="login.html" class="text-brand font-semibold hover:underline">Log in</a>
+  </p>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  function handleSignup() {
+    const name = document.getElementById('suName').value.trim();
+    const contact = document.getElementById('suContact').value.trim();
+    const password = document.getElementById('suPassword').value;
+    const terms = document.getElementById('suTerms').checked;
+
+    if (!name || !contact) { showToast('Fill in your name and contact info', 'alert-circle'); return; }
+    if (password.length < 6) { showToast('Password must be at least 6 characters', 'alert-circle'); return; }
+    if (!terms) { showToast('Please accept the posting guidelines', 'alert-circle'); return; }
+
+    showToast('Account created — welcome to NaijaCodes!', 'check-circle-2');
+    setTimeout(() => { window.location.href = 'index.html'; }, 1000);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaderboard — NaijaCodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#E4002B', dark: '#B4001F', light: '#FF3355' },
+          ink: { 900: '#0A0B0F', 800: '#12131A', 700: '#1B1D27', 600: '#262835', 500: '#343748' },
+          gold: '#FFB800',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Manrope', 'Inter', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-ink-900 text-white min-h-screen">
+
+<header class="sticky top-0 z-50 bg-ink-900/90 backdrop-blur border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center glow-brand">
+          <i data-lucide="flame" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-display font-extrabold text-lg tracking-tight">Naija<span class="brand-gradient-text">Codes</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/60">
+        <a href="index.html" class="hover:text-white transition-colors">Home</a>
+        <a href="leaderboard.html" class="nav-active">Leaderboard</a>
+        <a href="post.html" class="hover:text-white transition-colors">Post a Code</a>
+        <a href="profile.html" class="hover:text-white transition-colors">Profile</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-3">
+        <div class="relative">
+          <button onclick="toggleNotifPanel('notifPanel')" class="notif-bell-trigger relative p-2.5 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+            <i data-lucide="bell" class="w-4.5 h-4.5 text-white/70"></i>
+            <span data-notif-dot-for="notifPanel" class="hidden absolute top-1.5 right-1.5 w-2 h-2 bg-brand rounded-full ring-2 ring-ink-900"></span>
+          </button>
+          <div id="notifPanel" class="notif-panel hidden absolute right-0 top-full mt-2 w-80 card-surface rounded-2xl shadow-2xl overflow-hidden z-50"></div>
+        </div>
+        <a href="post.html" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-brand to-brand-dark hover:brightness-110 transition-all text-white text-sm font-semibold px-4 py-2.5 rounded-full glow-brand">
+          <i data-lucide="plus" class="w-4 h-4"></i>Post Code
+        </a>
+        <a href="profile.html">
+          <img src="https://i.pravatar.cc/150?img=12" class="w-9 h-9 rounded-full ring-2 ring-white/10 object-cover" alt="profile">
+        </a>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden p-2 text-white/80">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 bg-ink-900 px-4 pb-4 pt-2 space-y-1">
+    <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm font-medium hover:bg-white/5"><i data-lucide="home" class="w-4 h-4"></i>Home</a>
+    <a href="leaderboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/5 text-white text-sm font-medium"><i data-lucide="trophy" class="w-4 h-4"></i>Leaderboard</a>
+    <a href="post.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm font-medium hover:bg-white/5"><i data-lucide="plus-circle" class="w-4 h-4"></i>Post a Code</a>
+    <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm font-medium hover:bg-white/5"><i data-lucide="user" class="w-4 h-4"></i>Profile</a>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 md:px-6 py-8 pb-28 md:pb-12">
+
+  <div class="mb-6">
+    <h1 class="font-display font-extrabold text-2xl md:text-3xl flex items-center gap-2"><i data-lucide="trophy" class="w-7 h-7 text-gold"></i>Leaderboard</h1>
+    <p class="text-white/40 text-sm mt-1">Nigeria's most trusted game code posters, ranked by streak and win rate.</p>
+  </div>
+
+  <!-- Period + sort controls -->
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+    <div class="flex items-center gap-2 bg-white/5 rounded-full p-1">
+      <button data-period="weekly" class="period-tab px-4 py-1.5 rounded-full text-sm font-medium bg-brand text-white">Weekly</button>
+      <button data-period="monthly" class="period-tab px-4 py-1.5 rounded-full text-sm font-medium text-white/50">Monthly</button>
+      <button data-period="alltime" class="period-tab px-4 py-1.5 rounded-full text-sm font-medium text-white/50">All-Time</button>
+    </div>
+    <div class="flex items-center gap-2 text-sm">
+      <span class="text-white/40">Sort by</span>
+      <select id="sortSelect" class="bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-white focus:outline-none focus:border-brand/50">
+        <option value="streak">Current Streak</option>
+        <option value="winRate">Win Rate</option>
+        <option value="totalPosts">Total Codes</option>
+        <option value="upvotes">Total Upvotes</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Podium -->
+  <div id="podium" class="grid grid-cols-3 gap-3 md:gap-4 mb-8 items-end"></div>
+
+  <!-- Ranked list -->
+  <div class="card-surface rounded-2xl divide-y divide-white/5 overflow-hidden">
+    <div id="rankedList"></div>
+  </div>
+
+</main>
+
+<!-- My rank sticky bar -->
+<div class="fixed bottom-16 md:bottom-0 inset-x-0 z-40">
+  <div class="max-w-5xl mx-auto px-4 md:px-6 pb-3 md:pb-6">
+    <div id="myRankBar" class="card-surface glow-gold rounded-2xl px-4 py-3 flex items-center gap-3 shadow-2xl"></div>
+  </div>
+</div>
+
+<nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-ink-800/95 backdrop-blur border-t border-white/5 pb-safe">
+  <div class="grid grid-cols-5 items-center h-16 px-2">
+    <a href="index.html" class="flex flex-col items-center justify-center gap-1 text-white/40">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Home</span>
+    </a>
+    <a href="leaderboard.html" class="flex flex-col items-center justify-center gap-1 text-brand">
+      <i data-lucide="trophy" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Ranks</span>
+    </a>
+    <a href="post.html" class="flex flex-col items-center justify-center -mt-6">
+      <div class="w-14 h-14 rounded-full bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center glow-brand ring-4 ring-ink-900">
+        <i data-lucide="plus" class="w-6 h-6 text-white"></i>
+      </div>
+    </a>
+    <a href="code.html?id=c1" class="flex flex-col items-center justify-center gap-1 text-white/40">
+      <i data-lucide="list-checks" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Codes</span>
+    </a>
+    <a href="profile.html" class="flex flex-col items-center justify-center gap-1 text-white/40">
+      <i data-lucide="user" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Profile</span>
+    </a>
+  </div>
+</nav>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  const metricLabels = { streak: 'streak', winRate: 'win rate', totalPosts: 'codes', upvotes: 'upvotes' };
+
+  function medalStyle(rank) {
+    if (rank === 1) return { ring: 'ring-gold', badge: 'bg-gold text-ink-900', icon: 'crown', h: 'h-40 md:h-48' };
+    if (rank === 2) return { ring: 'ring-white/40', badge: 'bg-white/80 text-ink-900', icon: 'medal', h: 'h-32 md:h-40' };
+    return { ring: 'ring-orange-400/60', badge: 'bg-orange-400/80 text-ink-900', icon: 'medal', h: 'h-28 md:h-32' };
+  }
+
+  function renderPodium(sorted) {
+    const order = [sorted[1], sorted[0], sorted[2]]; // 2nd, 1st, 3rd visual order
+    const ranks = [2, 1, 3];
+    document.getElementById('podium').innerHTML = order.map((u, i) => {
+      const rank = ranks[i];
+      const m = medalStyle(rank);
+      return `
+      <div class="flex flex-col items-center">
+        <div class="relative mb-2">
+          <img src="${u.avatar}" class="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover ring-4 ${m.ring}">
+          <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full ${m.badge} flex items-center justify-center text-xs font-bold ring-2 ring-ink-900">${rank}</span>
+        </div>
+        <p class="text-sm font-semibold text-center truncate max-w-[100px]">${u.name.split(' ')[0]}</p>
+        <p class="text-xs text-orange-400 flex items-center gap-0.5 mb-2"><i data-lucide="flame" class="w-3 h-3"></i>${u.streak} streak</p>
+        <div class="w-full ${m.h} rounded-t-xl card-surface flex items-start justify-center pt-3 ${rank === 1 ? 'glow-gold' : ''}">
+          <i data-lucide="${m.icon}" class="w-6 h-6 ${rank === 1 ? 'text-gold' : rank === 2 ? 'text-white/60' : 'text-orange-400'}"></i>
+        </div>
+      </div>`;
+    }).join('');
+    initIcons();
+  }
+
+  function renderRankedList(sorted, metric) {
+    document.getElementById('rankedList').innerHTML = sorted.map((u, i) => {
+      const rank = i + 1;
+      const metricValue = metric === 'winRate' ? `${u.winRate}%` : metric === 'upvotes' ? u.upvotes.toLocaleString() : metric === 'totalPosts' ? u.totalPosts : u.streak;
+      return `
+      <div class="flex items-center gap-3 md:gap-4 px-4 md:px-5 py-3.5 hover:bg-white/[0.03] transition-colors ${u.isMe ? 'bg-brand/5' : ''}">
+        <span class="w-6 text-center font-bold text-sm ${rank <= 3 ? 'text-gold' : 'text-white/30'}">${rank}</span>
+        <img src="${u.avatar}" class="w-10 h-10 rounded-full object-cover ring-1 ring-white/10 shrink-0">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1">
+            <p class="text-sm font-semibold truncate">${u.name}</p>
+            ${u.verified ? '<i data-lucide="badge-check" class="w-3.5 h-3.5 text-brand shrink-0"></i>' : ''}
+            ${u.isMe ? '<span class="text-[10px] bg-brand/20 text-brand px-1.5 py-0.5 rounded-full shrink-0">You</span>' : ''}
+          </div>
+          <p class="text-xs text-white/40">${u.city} • ${u.totalPosts} codes posted</p>
+        </div>
+        <div class="hidden sm:flex flex-col items-end shrink-0">
+          <span class="text-xs text-white/40">Win Rate</span>
+          <span class="text-sm font-semibold text-emerald-400">${u.winRate}%</span>
+        </div>
+        <div class="flex flex-col items-end shrink-0 w-16">
+          <span class="text-xs text-white/40">${metricLabels[metric]}</span>
+          <span class="text-sm font-bold ${metric === 'streak' ? 'text-orange-400' : 'text-white'} inline-flex items-center gap-1">
+            ${metric === 'streak' ? '<i data-lucide=\"flame\" class=\"w-3.5 h-3.5\"></i>' : ''}${metricValue}
+          </span>
+        </div>
+      </div>`;
+    }).join('');
+    initIcons();
+  }
+
+  function renderMyRank(sorted) {
+    const idx = sorted.findIndex(u => u.isMe);
+    const me = sorted[idx];
+    document.getElementById('myRankBar').innerHTML = `
+      <span class="w-8 h-8 rounded-full bg-brand/20 text-brand flex items-center justify-center font-bold text-sm shrink-0">${idx + 1}</span>
+      <img src="${me.avatar}" class="w-9 h-9 rounded-full object-cover ring-1 ring-white/10 shrink-0">
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-semibold">Your Rank</p>
+        <p class="text-xs text-white/40">${me.totalPosts} codes • ${me.winRate}% win rate</p>
+      </div>
+      <span class="inline-flex items-center gap-1 text-sm font-semibold text-orange-400"><i data-lucide="flame" class="w-4 h-4"></i>${me.streak}</span>
+    `;
+    initIcons();
+  }
+
+  function render() {
+    const metric = document.getElementById('sortSelect').value;
+    const sorted = [...USERS].sort((a, b) => b[metric] - a[metric]);
+    renderPodium(sorted);
+    renderRankedList(sorted, metric);
+    renderMyRank(sorted);
+  }
+
+  document.getElementById('sortSelect').addEventListener('change', render);
+  document.querySelectorAll('.period-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.period-tab').forEach(b => { b.classList.remove('bg-brand','text-white'); b.classList.add('text-white/50'); });
+      btn.classList.add('bg-brand','text-white');
+      btn.classList.remove('text-white/50');
+      render();
+    });
+  });
+
+  render();
+  initNotifBell('notifPanel', NOTIFICATIONS);
+</script>
+</body>
+</html>

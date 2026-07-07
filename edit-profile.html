@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Profile — NaijaCodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#E4002B', dark: '#B4001F', light: '#FF3355' },
+          ink: { 900: '#0A0B0F', 800: '#12131A', 700: '#1B1D27', 600: '#262835', 500: '#343748' },
+          gold: '#FFB800',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Manrope', 'Inter', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-ink-900 text-white min-h-screen">
+
+<header class="sticky top-0 z-50 bg-ink-900/90 backdrop-blur border-b border-white/5">
+  <div class="max-w-3xl mx-auto px-4 md:px-6">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <a href="profile.html" class="p-2 -ml-2 rounded-full hover:bg-white/5 transition-colors">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+        </a>
+        <span class="font-display font-bold text-lg">Edit Profile</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 md:px-6 py-6 pb-16">
+  <form id="editForm" class="space-y-5" onsubmit="event.preventDefault(); handleSave();">
+
+    <!-- Avatar -->
+    <div class="card-surface rounded-2xl p-5 flex items-center gap-4">
+      <img id="avatarPreview" src="https://i.pravatar.cc/150?img=12" class="w-16 h-16 rounded-full object-cover ring-2 ring-white/10">
+      <div class="flex-1">
+        <p class="text-sm font-medium mb-1">Profile Photo</p>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="cyclePreviewAvatar()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+            <i data-lucide="image" class="w-3.5 h-3.5"></i>Change Photo
+          </button>
+          <button type="button" onclick="document.getElementById('avatarPreview').src='https://i.pravatar.cc/150?img=12'" class="text-xs text-white/40 hover:text-white/60">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Basic info -->
+    <div class="card-surface rounded-2xl p-5">
+      <h3 class="font-display font-bold mb-4 flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-brand"></i>Basic Info</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs text-white/40 mb-1.5">Full Name</label>
+          <input id="fName" value="Tobi Adekunle" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+        </div>
+        <div>
+          <label class="block text-xs text-white/40 mb-1.5">Username</label>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 text-sm">@</span>
+            <input id="fHandle" value="tobi_odds" class="w-full bg-white/5 border border-white/10 rounded-xl pl-8 pr-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-white/40 mb-1.5">City</label>
+          <select id="fCity" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+            <option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Kano</option><option>Enugu</option><option>Ibadan</option><option>Kaduna</option><option>Uyo</option><option>Benin City</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-white/40 mb-1.5">Favorite Bookmaker</label>
+          <select id="fBookmaker" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+            <option>SportyBet</option><option>Bet9ja</option><option>1xBet</option><option>BetKing</option><option>NairaBet</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-white/40 mb-1.5">Bio</label>
+          <textarea id="fBio" rows="3" placeholder="Tell the community a bit about your betting style..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50 resize-none">Lagos-based punter. I post what I actually play — no fake codes.</textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="card-surface rounded-2xl p-5">
+      <h3 class="font-display font-bold mb-4 flex items-center gap-2"><i data-lucide="contact" class="w-4 h-4 text-brand"></i>Contact</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs text-white/40 mb-1.5">Email</label>
+          <input id="fEmail" type="email" value="tobi.adekunle@gmail.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+        </div>
+        <div>
+          <label class="block text-xs text-white/40 mb-1.5">Phone Number</label>
+          <input id="fPhone" type="tel" value="+234 811 777 8888" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand/50">
+        </div>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="card-surface rounded-2xl p-5">
+      <h3 class="font-display font-bold mb-4 flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-brand"></i>Change Password</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2">
+          <label class="block text-xs text-white/40 mb-1.5">Current Password</label>
+          <input type="password" placeholder="••••••••" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+        </div>
+        <div>
+          <label class="block text-xs text-white/40 mb-1.5">New Password</label>
+          <input type="password" placeholder="••••••••" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+        </div>
+        <div>
+          <label class="block text-xs text-white/40 mb-1.5">Confirm New Password</label>
+          <input type="password" placeholder="••••••••" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification preferences -->
+    <div class="card-surface rounded-2xl p-5">
+      <h3 class="font-display font-bold mb-4 flex items-center gap-2"><i data-lucide="bell" class="w-4 h-4 text-brand"></i>Notifications</h3>
+      <div class="space-y-3">
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-sm text-white/70">Notify me when a code I posted settles</span>
+          <input type="checkbox" checked class="w-4 h-4 accent-brand">
+        </label>
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-sm text-white/70">Notify me on new comments</span>
+          <input type="checkbox" checked class="w-4 h-4 accent-brand">
+        </label>
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-sm text-white/70">Weekly leaderboard summary</span>
+          <input type="checkbox" class="w-4 h-4 accent-brand">
+        </label>
+      </div>
+    </div>
+
+    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-dark hover:brightness-110 transition-all font-semibold py-3.5 rounded-xl glow-brand">
+      <i data-lucide="check" class="w-5 h-5"></i>Save Changes
+    </button>
+
+    <!-- Danger zone -->
+    <div class="rounded-2xl p-5 border border-red-500/20 bg-red-500/[0.04]">
+      <h3 class="font-display font-bold flex items-center gap-2 mb-1 text-red-400"><i data-lucide="alert-triangle" class="w-4 h-4"></i>Account</h3>
+      <p class="text-xs text-white/40 mb-4">Log out of NaijaCodes on this device, or permanently delete your account and all posted codes.</p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="login.html" class="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm bg-white/5 hover:bg-white/10 transition-colors">
+          <i data-lucide="log-out" class="w-4 h-4"></i>Log Out
+        </a>
+        <button type="button" onclick="confirmDelete()" class="flex-1 inline-flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm bg-red-600 hover:bg-red-500 transition-colors">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>Delete Account
+        </button>
+      </div>
+    </div>
+  </form>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  const avatarSeeds = [12, 33, 45, 51, 15, 48];
+  let avatarIdx = 0;
+  function cyclePreviewAvatar() {
+    avatarIdx = (avatarIdx + 1) % avatarSeeds.length;
+    document.getElementById('avatarPreview').src = `https://i.pravatar.cc/150?img=${avatarSeeds[avatarIdx]}`;
+  }
+
+  function handleSave() {
+    showToast('Profile updated successfully', 'check-circle-2');
+    setTimeout(() => { window.location.href = 'profile.html'; }, 1000);
+  }
+
+  function confirmDelete() {
+    if (confirm('Delete your NaijaCodes account permanently? This cannot be undone.')) {
+      showToast('Account deletion requested', 'trash-2');
+      setTimeout(() => { window.location.href = 'login.html'; }, 1000);
+    }
+  }
+</script>
+</body>
+</html>

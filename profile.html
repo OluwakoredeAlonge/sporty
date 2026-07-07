@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile — NaijaCodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#E4002B', dark: '#B4001F', light: '#FF3355' },
+          ink: { 900: '#0A0B0F', 800: '#12131A', 700: '#1B1D27', 600: '#262835', 500: '#343748' },
+          gold: '#FFB800',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Manrope', 'Inter', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-ink-900 text-white min-h-screen">
+
+<header class="sticky top-0 z-50 bg-ink-900/90 backdrop-blur border-b border-white/5">
+  <div class="max-w-5xl mx-auto px-4 md:px-6">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center glow-brand">
+          <i data-lucide="flame" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-display font-extrabold text-lg tracking-tight">Naija<span class="brand-gradient-text">Codes</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/60">
+        <a href="index.html" class="hover:text-white transition-colors">Home</a>
+        <a href="leaderboard.html" class="hover:text-white transition-colors">Leaderboard</a>
+        <a href="post.html" class="hover:text-white transition-colors">Post a Code</a>
+        <a href="profile.html" class="nav-active">Profile</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-2">
+        <div class="relative">
+          <button onclick="toggleNotifPanel('notifPanel')" class="notif-bell-trigger relative p-2.5 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+            <i data-lucide="bell" class="w-4.5 h-4.5 text-white/70"></i>
+            <span data-notif-dot-for="notifPanel" class="hidden absolute top-1.5 right-1.5 w-2 h-2 bg-brand rounded-full ring-2 ring-ink-900"></span>
+          </button>
+          <div id="notifPanel" class="notif-panel hidden absolute right-0 top-full mt-2 w-80 card-surface rounded-2xl shadow-2xl overflow-hidden z-50"></div>
+        </div>
+        <a href="edit-profile.html" class="p-2.5 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+          <i data-lucide="settings" class="w-4.5 h-4.5 text-white/70"></i>
+        </a>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden p-2 text-white/80">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 bg-ink-900 px-4 pb-4 pt-2 space-y-1">
+    <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm font-medium hover:bg-white/5"><i data-lucide="home" class="w-4 h-4"></i>Home</a>
+    <a href="leaderboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm font-medium hover:bg-white/5"><i data-lucide="trophy" class="w-4 h-4"></i>Leaderboard</a>
+    <a href="post.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm font-medium hover:bg-white/5"><i data-lucide="plus-circle" class="w-4 h-4"></i>Post a Code</a>
+    <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/5 text-white text-sm font-medium"><i data-lucide="user" class="w-4 h-4"></i>Profile</a>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 md:px-6 py-6 pb-28 md:pb-12">
+
+  <!-- Profile header -->
+  <div class="card-surface rounded-2xl overflow-hidden mb-5">
+    <div class="h-24 md:h-32 bg-gradient-to-r from-brand via-brand-dark to-ink-700"></div>
+    <div class="px-5 pb-5">
+      <div class="flex items-end justify-between -mt-10 mb-3">
+        <img src="https://i.pravatar.cc/150?img=12" class="w-20 h-20 rounded-full object-cover ring-4 ring-ink-800">
+        <a href="edit-profile.html" class="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>Edit Profile
+        </a>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <h1 class="font-display font-extrabold text-xl">Tobi Adekunle</h1>
+        <i data-lucide="badge-check" class="w-4.5 h-4.5 text-brand"></i>
+      </div>
+      <p class="text-white/40 text-sm">@tobi_odds • Lagos, Nigeria • Joined Jan 2024</p>
+    </div>
+  </div>
+
+  <!-- Stats grid -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+    <div class="card-surface rounded-2xl p-4 glow-gold">
+      <div class="flex items-center gap-1.5 text-white/40 text-xs mb-1"><i data-lucide="flame" class="w-3.5 h-3.5 text-orange-400"></i>Current Streak</div>
+      <p class="text-2xl font-display font-extrabold text-orange-400">4 <span class="text-sm text-white/40 font-medium">wins</span></p>
+    </div>
+    <div class="card-surface rounded-2xl p-4">
+      <div class="flex items-center gap-1.5 text-white/40 text-xs mb-1"><i data-lucide="award" class="w-3.5 h-3.5 text-gold"></i>Best Streak</div>
+      <p class="text-2xl font-display font-extrabold">11</p>
+    </div>
+    <div class="card-surface rounded-2xl p-4">
+      <div class="flex items-center gap-1.5 text-white/40 text-xs mb-1"><i data-lucide="ticket" class="w-3.5 h-3.5"></i>Codes Posted</div>
+      <p class="text-2xl font-display font-extrabold">58</p>
+    </div>
+    <div class="card-surface rounded-2xl p-4">
+      <div class="flex items-center gap-1.5 text-white/40 text-xs mb-1"><i data-lucide="trending-up" class="w-3.5 h-3.5 text-emerald-400"></i>Win Rate</div>
+      <p class="text-2xl font-display font-extrabold text-emerald-400">61%</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+    <div class="card-surface rounded-2xl p-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-brand/15 flex items-center justify-center shrink-0"><i data-lucide="thumbs-up" class="w-5 h-5 text-brand"></i></div>
+      <div>
+        <p class="text-xs text-white/40">Total Upvotes</p>
+        <p class="font-bold">1,240</p>
+      </div>
+    </div>
+    <div class="card-surface rounded-2xl p-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center shrink-0"><i data-lucide="trophy" class="w-5 h-5 text-gold"></i></div>
+      <div>
+        <p class="text-xs text-white/40">National Rank</p>
+        <p class="font-bold">#7</p>
+      </div>
+    </div>
+    <div class="card-surface rounded-2xl p-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center shrink-0"><i data-lucide="users" class="w-5 h-5 text-emerald-400"></i></div>
+      <div>
+        <p class="text-xs text-white/40">Followers</p>
+        <p class="font-bold">892</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Streak timeline -->
+  <div class="card-surface rounded-2xl p-5 mb-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-display font-bold flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-brand"></i>Recent Form</h3>
+      <span class="text-xs text-white/40">Last 20 codes</span>
+    </div>
+    <div id="streakTimeline" class="flex flex-wrap gap-2"></div>
+    <div class="flex items-center gap-4 mt-4 text-xs text-white/40">
+      <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500/80 inline-block"></span>Won</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-500/80 inline-block"></span>Lost</span>
+      <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-gold/70 inline-block"></span>Pending</span>
+    </div>
+  </div>
+
+  <!-- Codes tabs -->
+  <div class="flex items-center gap-2 mb-4 overflow-x-auto no-scrollbar">
+    <button data-tab="all" class="profile-tab shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-brand text-white glow-brand">All Codes</button>
+    <button data-tab="won" class="profile-tab shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-white/60 hover:bg-white/10 transition-colors">Won</button>
+    <button data-tab="pending" class="profile-tab shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-white/60 hover:bg-white/10 transition-colors">Pending</button>
+    <button data-tab="lost" class="profile-tab shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-white/60 hover:bg-white/10 transition-colors">Lost</button>
+  </div>
+
+  <div id="myCodes" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+</main>
+
+<nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-ink-800/95 backdrop-blur border-t border-white/5 pb-safe">
+  <div class="grid grid-cols-5 items-center h-16 px-2">
+    <a href="index.html" class="flex flex-col items-center justify-center gap-1 text-white/40">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Home</span>
+    </a>
+    <a href="leaderboard.html" class="flex flex-col items-center justify-center gap-1 text-white/40">
+      <i data-lucide="trophy" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Ranks</span>
+    </a>
+    <a href="post.html" class="flex flex-col items-center justify-center -mt-6">
+      <div class="w-14 h-14 rounded-full bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center glow-brand ring-4 ring-ink-900">
+        <i data-lucide="plus" class="w-6 h-6 text-white"></i>
+      </div>
+    </a>
+    <a href="code.html?id=c1" class="flex flex-col items-center justify-center gap-1 text-white/40">
+      <i data-lucide="list-checks" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Codes</span>
+    </a>
+    <a href="profile.html" class="flex flex-col items-center justify-center gap-1 text-brand">
+      <i data-lucide="user" class="w-5 h-5"></i>
+      <span class="text-[10px] font-medium">Profile</span>
+    </a>
+  </div>
+</nav>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  function renderStreakTimeline() {
+    document.getElementById('streakTimeline').innerHTML = STREAK_HISTORY.map(s => {
+      const color = s === 'W' ? 'bg-emerald-500/80' : s === 'L' ? 'bg-red-500/80' : 'bg-gold/70';
+      const icon = s === 'W' ? 'check' : s === 'L' ? 'x' : 'clock';
+      return `<div class="w-8 h-8 rounded-lg ${color} flex items-center justify-center"><i data-lucide="${icon}" class="w-4 h-4 text-ink-900"></i></div>`;
+    }).join('');
+    initIcons();
+  }
+
+  function renderMyCodes(filter = 'all') {
+    // Attribute all mock codes to the current user for demonstration of "my codes"
+    let list = CODES.map(c => ({ ...c, user: CURRENT_USER }));
+    if (filter !== 'all') list = list.filter(c => c.status === filter);
+    document.getElementById('myCodes').innerHTML = list.map(c => renderCodeCard(c)).join('') ||
+      `<div class="md:col-span-2 card-surface rounded-2xl p-10 text-center text-white/40"><i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2"></i>No codes in this category yet.</div>`;
+    initIcons();
+  }
+
+  document.querySelectorAll('.profile-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.profile-tab').forEach(b => {
+        b.classList.remove('bg-brand', 'text-white', 'glow-brand');
+        b.classList.add('bg-white/5', 'text-white/60');
+      });
+      btn.classList.add('bg-brand', 'text-white', 'glow-brand');
+      btn.classList.remove('bg-white/5', 'text-white/60');
+      renderMyCodes(btn.dataset.tab);
+    });
+  });
+
+  renderStreakTimeline();
+  renderMyCodes();
+  initNotifBell('notifPanel', NOTIFICATIONS);
+</script>
+</body>
+</html>

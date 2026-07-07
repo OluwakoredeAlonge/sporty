@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — NaijaCodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#E4002B', dark: '#B4001F', light: '#FF3355' },
+          ink: { 900: '#0A0B0F', 800: '#12131A', 700: '#1B1D27', 600: '#262835', 500: '#343748' },
+          gold: '#FFB800',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Manrope', 'Inter', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-ink-900 text-white min-h-screen">
+
+<div class="flex min-h-screen">
+  <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black/50 z-30 md:hidden"></div>
+  <aside id="adminSidebar" class="fixed md:sticky top-0 h-screen w-64 bg-ink-800 border-r border-white/5 flex flex-col z-40 -translate-x-full md:translate-x-0 transition-transform">
+    <div class="h-16 flex items-center gap-2 px-5 border-b border-white/5 shrink-0">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center glow-brand">
+        <i data-lucide="shield" class="w-4 h-4 text-white"></i>
+      </div>
+      <span class="font-display font-bold">Admin Console</span>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-brand/15 text-brand font-medium text-sm">
+        <i data-lucide="layout-dashboard" class="w-4.5 h-4.5"></i>Dashboard
+      </a>
+      <a href="users.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="users" class="w-4.5 h-4.5"></i>Users
+      </a>
+      <a href="reports.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <span class="flex items-center gap-3"><i data-lucide="flag" class="w-4.5 h-4.5"></i>Reports</span>
+        <span class="bg-brand text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+      </a>
+      <a href="codes.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="ticket" class="w-4.5 h-4.5"></i>All Codes
+      </a>
+      <a href="settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="settings" class="w-4.5 h-4.5"></i>Settings
+      </a>
+    </nav>
+    <div class="p-3 border-t border-white/5 space-y-1 shrink-0">
+      <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/50 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="arrow-left-right" class="w-4.5 h-4.5"></i>Back to Site
+      </a>
+      <div class="flex items-center gap-3 px-3 py-2.5">
+        <img src="https://i.pravatar.cc/150?img=68" class="w-8 h-8 rounded-full object-cover ring-1 ring-white/10">
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-medium truncate">You (Owner)</p>
+          <p class="text-xs text-white/40 truncate">admin@naijacodes.ng</p>
+        </div>
+        <a href="login.html" title="Log out" class="text-white/40 hover:text-red-400 transition-colors"><i data-lucide="log-out" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0">
+    <header class="sticky top-0 z-20 bg-ink-900/90 backdrop-blur border-b border-white/5 h-16 flex items-center px-4 md:px-6 gap-4">
+      <button id="sidebarToggle" class="md:hidden p-2 -ml-2"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      <h1 class="font-display font-bold text-lg">Dashboard</h1>
+      <div class="ml-auto flex items-center gap-3">
+        <div class="relative">
+          <button onclick="toggleNotifPanel('notifPanel')" class="notif-bell-trigger relative p-2.5 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+            <i data-lucide="bell" class="w-4.5 h-4.5 text-white/70"></i>
+            <span data-notif-dot-for="notifPanel" class="hidden absolute top-1.5 right-1.5 w-2 h-2 bg-brand rounded-full ring-2 ring-ink-900"></span>
+          </button>
+          <div id="notifPanel" class="notif-panel hidden absolute right-0 top-full mt-2 w-80 card-surface rounded-2xl shadow-2xl overflow-hidden z-50"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 md:p-6 space-y-6">
+      <!-- KPI cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="card-surface rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div class="w-9 h-9 rounded-lg bg-brand/15 flex items-center justify-center"><i data-lucide="users" class="w-4.5 h-4.5 text-brand"></i></div>
+            <span class="text-xs text-emerald-400 flex items-center gap-0.5"><i data-lucide="arrow-up-right" class="w-3 h-3"></i>8.2%</span>
+          </div>
+          <p class="text-2xl font-display font-extrabold">18,204</p>
+          <p class="text-xs text-white/40">Total Members</p>
+        </div>
+        <div class="card-surface rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div class="w-9 h-9 rounded-lg bg-gold/15 flex items-center justify-center"><i data-lucide="ticket" class="w-4.5 h-4.5 text-gold"></i></div>
+            <span class="text-xs text-emerald-400 flex items-center gap-0.5"><i data-lucide="arrow-up-right" class="w-3 h-3"></i>4.6%</span>
+          </div>
+          <p class="text-2xl font-display font-extrabold">312</p>
+          <p class="text-xs text-white/40">Codes Posted Today</p>
+        </div>
+        <div class="card-surface rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div class="w-9 h-9 rounded-lg bg-red-500/15 flex items-center justify-center"><i data-lucide="flag" class="w-4.5 h-4.5 text-red-400"></i></div>
+            <a href="reports.html" class="text-xs text-brand hover:underline">Review</a>
+          </div>
+          <p class="text-2xl font-display font-extrabold">3</p>
+          <p class="text-xs text-white/40">Pending Reports</p>
+        </div>
+        <div class="card-surface rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center"><i data-lucide="shield-off" class="w-4.5 h-4.5 text-white/60"></i></div>
+            <a href="users.html?status=suspended" class="text-xs text-brand hover:underline">Manage</a>
+          </div>
+          <p class="text-2xl font-display font-extrabold">2</p>
+          <p class="text-xs text-white/40">Suspended / Revoked</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6">
+        <!-- Recent reports -->
+        <div class="card-surface rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold flex items-center gap-2"><i data-lucide="flag" class="w-4 h-4 text-red-400"></i>Needs Your Attention</h3>
+            <a href="reports.html" class="text-xs text-brand hover:underline">View all reports</a>
+          </div>
+          <div id="recentReports" class="space-y-3"></div>
+        </div>
+
+        <!-- Community health -->
+        <div class="card-surface rounded-2xl p-5">
+          <h3 class="font-display font-bold flex items-center gap-2 mb-4"><i data-lucide="heart-pulse" class="w-4 h-4 text-emerald-400"></i>Community Health</h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <span class="text-white/60">Codes marked "Worked" this week</span>
+                <span class="font-semibold text-emerald-400">71%</span>
+              </div>
+              <div class="w-full h-2 rounded-full vote-track overflow-hidden"><div class="h-full bg-emerald-500" style="width:71%"></div></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <span class="text-white/60">Auto-verified posters</span>
+                <span class="font-semibold text-brand">42</span>
+              </div>
+              <div class="w-full h-2 rounded-full vote-track overflow-hidden"><div class="h-full bg-brand" style="width:60%"></div></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1.5">
+                <span class="text-white/60">Reports resolved &lt; 24h</span>
+                <span class="font-semibold text-gold">94%</span>
+              </div>
+              <div class="w-full h-2 rounded-full vote-track overflow-hidden"><div class="h-full bg-gold" style="width:94%"></div></div>
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/5 text-xs text-white/40 leading-relaxed">
+            <i data-lucide="info" class="w-3.5 h-3.5 inline -mt-0.5 mr-1 text-white/30"></i>
+            Verified badges are earned automatically from posting history and win rate — no manual approval needed to sign up or post.
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="assets/js/admin-data.js"></script>
+<script src="assets/js/admin-app.js"></script>
+<script>
+  function reasonIcon(type) {
+    if (type === 'code') return 'ticket';
+    if (type === 'user') return 'user-x';
+    return 'message-circle';
+  }
+
+  function renderRecentReports() {
+    const pending = REPORTS.filter(r => r.status === 'pending').slice(0, 3);
+    document.getElementById('recentReports').innerHTML = pending.map(r => `
+      <a href="reports.html" class="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 transition-colors">
+        <div class="w-9 h-9 rounded-lg bg-red-500/15 flex items-center justify-center shrink-0"><i data-lucide="${reasonIcon(r.type)}" class="w-4 h-4 text-red-400"></i></div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium truncate">${r.reason}</p>
+          <p class="text-xs text-white/40 truncate">${r.target.label} • ${r.reportedBy} reports • ${r.createdAt}</p>
+        </div>
+        <img src="${r.reportedUser.avatar}" class="w-7 h-7 rounded-full object-cover ring-1 ring-white/10 shrink-0">
+      </a>
+    `).join('');
+    initIcons();
+  }
+
+  renderRecentReports();
+  initNotifBell('notifPanel', ADMIN_NOTIFICATIONS);
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Codes — NaijaCodes Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#E4002B', dark: '#B4001F', light: '#FF3355' },
+          ink: { 900: '#0A0B0F', 800: '#12131A', 700: '#1B1D27', 600: '#262835', 500: '#343748' },
+          gold: '#FFB800',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Manrope', 'Inter', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-ink-900 text-white min-h-screen">
+
+<div class="flex min-h-screen">
+  <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black/50 z-30 md:hidden"></div>
+  <aside id="adminSidebar" class="fixed md:sticky top-0 h-screen w-64 bg-ink-800 border-r border-white/5 flex flex-col z-40 -translate-x-full md:translate-x-0 transition-transform">
+    <div class="h-16 flex items-center gap-2 px-5 border-b border-white/5 shrink-0">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center glow-brand">
+        <i data-lucide="shield" class="w-4 h-4 text-white"></i>
+      </div>
+      <span class="font-display font-bold">Admin Console</span>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="layout-dashboard" class="w-4.5 h-4.5"></i>Dashboard
+      </a>
+      <a href="users.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="users" class="w-4.5 h-4.5"></i>Users
+      </a>
+      <a href="reports.html" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <span class="flex items-center gap-3"><i data-lucide="flag" class="w-4.5 h-4.5"></i>Reports</span>
+        <span class="bg-brand text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+      </a>
+      <a href="codes.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-brand/15 text-brand font-medium text-sm">
+        <i data-lucide="ticket" class="w-4.5 h-4.5"></i>All Codes
+      </a>
+      <a href="settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/60 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="settings" class="w-4.5 h-4.5"></i>Settings
+      </a>
+    </nav>
+    <div class="p-3 border-t border-white/5 space-y-1 shrink-0">
+      <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/50 hover:bg-white/5 hover:text-white font-medium text-sm transition-colors">
+        <i data-lucide="arrow-left-right" class="w-4.5 h-4.5"></i>Back to Site
+      </a>
+      <div class="flex items-center gap-3 px-3 py-2.5">
+        <img src="https://i.pravatar.cc/150?img=68" class="w-8 h-8 rounded-full object-cover ring-1 ring-white/10">
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-medium truncate">You (Owner)</p>
+          <p class="text-xs text-white/40 truncate">admin@naijacodes.ng</p>
+        </div>
+        <a href="login.html" title="Log out" class="text-white/40 hover:text-red-400 transition-colors"><i data-lucide="log-out" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0">
+    <header class="sticky top-0 z-20 bg-ink-900/90 backdrop-blur border-b border-white/5 h-16 flex items-center px-4 md:px-6 gap-4">
+      <button id="sidebarToggle" class="md:hidden p-2 -ml-2"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      <h1 class="font-display font-bold text-lg">All Codes</h1>
+      <div class="ml-auto flex items-center gap-3">
+        <div class="relative hidden sm:block">
+          <i data-lucide="search" class="w-4 h-4 text-white/30 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="searchInput" type="text" placeholder="Search booking code or poster..." class="bg-white/5 border border-white/10 rounded-full pl-9 pr-4 py-2 text-sm w-64 placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 md:p-6 space-y-5">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button data-filter="all" class="code-tab shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-brand text-white glow-brand">All</button>
+        <button data-filter="pending" class="code-tab shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-white/60 hover:bg-white/10 transition-colors">Pending</button>
+        <button data-filter="won" class="code-tab shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-white/60 hover:bg-white/10 transition-colors">Won</button>
+        <button data-filter="lost" class="code-tab shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-white/60 hover:bg-white/10 transition-colors">Lost</button>
+        <button data-filter="removed" class="code-tab shrink-0 px-4 py-2 rounded-full text-sm font-medium bg-white/5 text-white/60 hover:bg-white/10 transition-colors">Removed</button>
+      </div>
+
+      <div class="card-surface rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-white/5 text-left text-xs text-white/40 uppercase tracking-wider">
+                <th class="px-5 py-3.5 font-medium">Code</th>
+                <th class="px-5 py-3.5 font-medium">Poster</th>
+                <th class="px-5 py-3.5 font-medium">Status</th>
+                <th class="px-5 py-3.5 font-medium">Votes</th>
+                <th class="px-5 py-3.5 font-medium">Posted</th>
+                <th class="px-5 py-3.5 font-medium text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="codesTable" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="assets/js/admin-data.js"></script>
+<script src="assets/js/admin-app.js"></script>
+<script>
+  let currentFilter = 'all';
+  const REMOVED_CODES = new Set();
+
+  function toggleCodeMenu(id) {
+    document.querySelectorAll('.code-menu').forEach(m => { if (m.id !== 'cmenu-' + id) m.classList.add('hidden'); });
+    document.getElementById('cmenu-' + id)?.classList.toggle('hidden');
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.code-menu-trigger') && !e.target.closest('.code-menu')) {
+      document.querySelectorAll('.code-menu').forEach(m => m.classList.add('hidden'));
+    }
+  });
+
+  function removeCode(id) {
+    const c = CODES.find(x => x.id === id);
+    openAdminModal({
+      title: `Remove booking code ${c.bookingCode}?`,
+      subtitle: 'Hides this code from the public feed and leaderboard stats.',
+      icon: 'trash-2', iconClass: 'text-red-400', iconBg: 'bg-red-500/15',
+      confirmLabel: 'Remove Code',
+      confirmClass: 'bg-red-600 hover:bg-red-500',
+      showReason: true,
+      body: `<p>Posted by ${c.user.name}. This won't affect their account status — use the Users page for account-level action.</p>`,
+      onConfirm: ({ reason }) => {
+        REMOVED_CODES.add(id);
+        showToast(`Code ${c.bookingCode} removed`, 'trash-2');
+        renderCodes();
+      },
+    });
+  }
+
+  function restoreCode(id) {
+    REMOVED_CODES.delete(id);
+    const c = CODES.find(x => x.id === id);
+    showToast(`Code ${c.bookingCode} restored`, 'undo-2');
+    renderCodes();
+  }
+
+  function renderCodes() {
+    const q = (document.getElementById('searchInput').value || '').toLowerCase();
+    let list = CODES.map(c => ({ ...c, removed: REMOVED_CODES.has(c.id) }));
+
+    if (currentFilter === 'removed') list = list.filter(c => c.removed);
+    else if (currentFilter !== 'all') list = list.filter(c => c.status === currentFilter && !c.removed);
+    else list = list.filter(c => !c.removed);
+
+    if (q) list = list.filter(c => c.bookingCode.toLowerCase().includes(q) || c.user.name.toLowerCase().includes(q));
+
+    document.getElementById('codesTable').innerHTML = list.map(c => {
+      const st = statusLabel(c.status);
+      return `
+      <tr class="hover:bg-white/[0.02] transition-colors">
+        <td class="px-5 py-3.5">
+          <p class="font-display font-semibold">${c.bookingCode}</p>
+          <p class="text-xs text-white/40">${c.bookmaker} • Odds ${c.totalOdds.toFixed(2)} • ${c.games.length} games</p>
+        </td>
+        <td class="px-5 py-3.5">
+          <a href="user-detail.html?id=${c.user.id}" class="flex items-center gap-2 min-w-0 hover:text-brand transition-colors">
+            <img src="${c.user.avatar}" class="w-7 h-7 rounded-full object-cover ring-1 ring-white/10 shrink-0">
+            <span class="truncate">${c.user.name}</span>
+          </a>
+        </td>
+        <td class="px-5 py-3.5">
+          <span class="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full ${timeAgoBadgeColor(c.status)}"><i data-lucide="${st.icon}" class="w-3.5 h-3.5"></i>${st.text}</span>
+          ${c.removed ? '<span class="ml-1.5 inline-flex items-center text-xs font-medium px-2.5 py-1 rounded-full bg-white/10 text-white/50">Removed</span>' : ''}
+        </td>
+        <td class="px-5 py-3.5">
+          <span class="inline-flex items-center gap-1 text-emerald-400"><i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>${c.upvotes}</span>
+          <span class="inline-flex items-center gap-1 text-red-400 ml-2"><i data-lucide="thumbs-down" class="w-3.5 h-3.5"></i>${c.downvotes}</span>
+        </td>
+        <td class="px-5 py-3.5 text-white/40">${c.postedAt}</td>
+        <td class="px-5 py-3.5 text-right relative">
+          <button onclick="toggleCodeMenu('${c.id}')" class="code-menu-trigger p-2 rounded-lg hover:bg-white/5 transition-colors"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+          <div id="cmenu-${c.id}" class="code-menu hidden absolute right-5 top-12 z-30 w-48 card-surface rounded-xl shadow-2xl p-1.5 text-left">
+            <a href="../code.html?id=${c.id}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-white/5 text-sm transition-colors"><i data-lucide="eye" class="w-4 h-4 text-white/50"></i>View on Site</a>
+            ${c.removed
+              ? `<button onclick="restoreCode('${c.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-emerald-500/10 text-sm text-emerald-400 transition-colors"><i data-lucide="undo-2" class="w-4 h-4"></i>Restore Code</button>`
+              : `<button onclick="removeCode('${c.id}')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-red-500/10 text-sm text-red-400 transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i>Remove Code</button>`}
+          </div>
+        </td>
+      </tr>
+      `;
+    }).join('') || `<tr><td colspan="6" class="px-5 py-10 text-center text-white/40">No codes match this filter.</td></tr>`;
+    initIcons();
+  }
+
+  document.querySelectorAll('.code-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll('.code-tab').forEach(b => { b.classList.remove('bg-brand', 'text-white', 'glow-brand'); b.classList.add('bg-white/5', 'text-white/60'); });
+      btn.classList.add('bg-brand', 'text-white', 'glow-brand');
+      btn.classList.remove('bg-white/5', 'text-white/60');
+      renderCodes();
+    });
+  });
+  document.getElementById('searchInput').addEventListener('input', renderCodes);
+
+  renderCodes();
+</script>
+</body>
+</html>

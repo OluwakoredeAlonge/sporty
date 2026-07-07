@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — NaijaCodes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#E4002B', dark: '#B4001F', light: '#FF3355' },
+          ink: { 900: '#0A0B0F', 800: '#12131A', 700: '#1B1D27', 600: '#262835', 500: '#343748' },
+          gold: '#FFB800',
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          display: ['Manrope', 'Inter', 'sans-serif'],
+        },
+      },
+    },
+  }
+</script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-ink-900 text-white min-h-screen flex items-center justify-center px-4">
+
+<div class="w-full max-w-sm">
+  <div class="flex flex-col items-center mb-8">
+    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center glow-brand mb-3">
+      <i data-lucide="shield" class="w-6 h-6 text-white"></i>
+    </div>
+    <h1 class="font-display font-extrabold text-xl">Admin Console</h1>
+    <p class="text-white/40 text-sm mt-1">NaijaCodes platform management</p>
+  </div>
+
+  <form class="card-surface rounded-2xl p-6 space-y-4" onsubmit="event.preventDefault(); window.location.href='index.html';">
+    <div>
+      <label class="block text-xs text-white/40 mb-1.5">Email</label>
+      <div class="relative">
+        <i data-lucide="mail" class="w-4 h-4 text-white/30 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input type="email" required placeholder="admin@naijacodes.ng" class="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+      </div>
+    </div>
+    <div>
+      <label class="block text-xs text-white/40 mb-1.5">Password</label>
+      <div class="relative">
+        <i data-lucide="lock" class="w-4 h-4 text-white/30 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input type="password" required placeholder="••••••••" class="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm placeholder:text-white/30 focus:outline-none focus:border-brand/50">
+      </div>
+    </div>
+    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-brand to-brand-dark hover:brightness-110 transition-all font-semibold py-3 rounded-xl glow-brand">
+      <i data-lucide="log-in" class="w-4 h-4"></i>Sign In
+    </button>
+  </form>
+
+  <p class="text-center text-xs text-white/30 mt-6 flex items-center justify-center gap-1.5">
+    <i data-lucide="lock" class="w-3 h-3"></i>Restricted access — authorized staff only
+  </p>
+</div>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>
